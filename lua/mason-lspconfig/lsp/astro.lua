@@ -1,7 +1,11 @@
 return {
     before_init = function(_, config)
-        -- This replaces nvim-lspconfig's before_init by also looking for typescript that is bundled with the package
-        -- via Mason
+        local tsdk = config.init_options.typescript.tsdk
+        if tsdk and tsdk ~= "" then
+            return
+        end
+
+        -- Also look for TypeScript bundled with the package via Mason.
         local typescript = require "mason-lspconfig.typescript"
         local install_dir = vim.fn.expand "$MASON/packages/astro-language-server"
 
